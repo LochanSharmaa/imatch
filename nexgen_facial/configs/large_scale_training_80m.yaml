@@ -1,0 +1,119 @@
+project:
+  name: NexGen Facial Recognition Engine
+  mode: authorized_consent_based_training
+  dataset_scale_images: 80000000
+  safety_policy: no_public_surveillance_no_unauthorized_identity_replication
+
+paths:
+  dataset_root: /secure/datasets/nexgen_faces
+  manifest_train: manifests/train_80m.csv
+  manifest_val: manifests/val_80m.csv
+  manifest_test: manifests/test_80m.csv
+  output_dir: outputs/80m_training
+  audit_log: outputs/80m_training/logs/training_audit.jsonl
+  report_dir: outputs/80m_training/reports
+
+privacy_gate:
+  require_consent_column: true
+  require_consent_value: true
+  require_lawful_basis: true
+  accepted_lawful_basis:
+    - explicit_consent
+    - contractual_identity_verification
+    - lawful_evidence_handling
+    - authorized_research_ethics_approved
+  reject_missing_identity_id: true
+  reject_public_scrape_source: true
+  raw_image_retention_mode: source_owned_or_lawful_evidence_only
+
+model:
+  backbone: iresnet100_se
+  embedding_dim: 512
+  image_size: 112
+  dropout: 0.4
+  fp16: true
+  channels_last: true
+  compile_model: false
+  device: cuda
+
+classification_head:
+  type: arcface
+  scale: 64
+  margin: 0.5
+  easy_margin: false
+  label_smoothing: 0.0
+
+training:
+  seed: 20260629
+  epochs: 24
+  global_batch_size: 8192
+  per_gpu_batch_size: 256
+  gradient_accumulation_steps: 1
+  num_workers_per_gpu: 8
+  prefetch_factor: 4
+  persistent_workers: true
+  pin_memory: true
+  learning_rate: 0.001
+  min_learning_rate: 0.00001
+  min_lr_ratio: 0.01
+  weight_decay: 0.05
+  warmup_epochs: 1
+  optimizer: adamw
+  scheduler: cosine
+  gradient_clip_norm: 5.0
+  log_interval_steps: 100
+  validate_interval_steps: 10000
+  checkpoint_interval_steps: 5000
+  max_checkpoints_to_keep: 5
+  resume: true
+
+data:
+  train_split: 0.96
+  val_split: 0.02
+  test_split: 0.02
+  min_images_per_identity: 2
+  max_images_per_identity: 5000
+  deduplicate_average_hash_distance: 3
+  allow_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .webp
+  image_decode_mode: RGB
+  strict_corrupt_image_reject: true
+  class_balance: identity_weighted
+
+augmentation:
+  horizontal_flip_probability: 0.5
+  color_jitter_probability: 0.3
+  grayscale_probability: 0.03
+  gaussian_blur_probability: 0.08
+  jpeg_compression_probability: 0.2
+  random_erasing_probability: 0.1
+  low_light_probability: 0.12
+  occlusion_probability: 0.08
+
+evaluation:
+  far_targets:
+    - 0.01
+    - 0.001
+    - 0.0001
+    - 0.00001
+    - 0.000001
+  report_tar_at_far: true
+  report_eer: true
+  report_quality_buckets: true
+  report_metadata_group_metrics: true
+  never_infer_sensitive_attributes: true
+  benchmark_note: >
+    All reported metrics are internal benchmarks on held-out test sets.
+    No results are claimed as equivalent to NIST evaluations unless this
+    system has been officially submitted and evaluated by NIST.
+
+deployment_export:
+  export_onnx: true
+  export_tensorrt: false
+  dynamic_batch: true
+  verify_checkpoint_hash: true
+  require_consent: true
+  require_lawful_basis: true

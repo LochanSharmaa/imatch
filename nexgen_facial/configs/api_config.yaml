@@ -1,0 +1,11 @@
+host: 0.0.0.0
+port: 8080
+cors_origins:
+- http://localhost:3000
+request_size_limit_mb: 12
+upload_limit_mb: 8
+timeout_seconds: 45
+allowed_image_types:
+- image/jpeg
+- image/png
+- image/webp

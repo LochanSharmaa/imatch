@@ -1,0 +1,38 @@
+# NexGen Facial Engine — Inference Configuration
+# All thresholds must be tuned on a held-out validation set.
+# Do not use default thresholds in production without validation.
+
+# 1:1 verification decision threshold (cosine similarity)
+verification_threshold: 0.48
+
+# Gallery search match threshold
+gallery_threshold: 0.54
+
+# Human review band — scores in this range require human review
+human_review_lower: 0.42
+human_review_upper: 0.58
+
+# Minimum composite quality score to accept an image for verification
+quality_threshold: 0.62
+
+# Minimum liveness score to accept an image (passive anti-spoofing)
+liveness_threshold: 0.68
+
+# Maximum gallery results to return
+top_k: 5
+
+# Maximum faces to detect per image (reject multi-face images by default)
+max_faces_per_image: 1
+
+# Detector confidence threshold
+detector_threshold: 0.72
+
+# Enable test-time augmentation (TTA) for verification
+tta_enabled: false
+
+# Maximum batch size for embedding extraction
+max_batch_size: 64
+
+# Safety note: this system must only perform authorized 1:1 verification
+# and enrolled-gallery matching for consented identities.
+safe_use_mode: authorized_consent_based_only

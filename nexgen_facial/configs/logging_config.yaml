@@ -1,0 +1,7 @@
+level: INFO
+format: json
+audit_log_path: audit_logs/audit.jsonl
+security_log_path: logs/security.jsonl
+max_bytes: 10485760
+backup_count: 10
+retention_days: 365

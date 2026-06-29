@@ -1,0 +1,13 @@
+backbone: resnet100
+embedding_dim: 512
+image_size:
+- 112
+- 112
+ensemble_weights:
+  resnet100: 0.55
+  mobilefacenet: 0.2
+  vit_h14: 0.25
+device: cuda_or_cpu
+precision: fp16_amp
+onnx_opset: 17
+tensorrt_workspace_mb: 2048

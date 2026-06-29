@@ -1,0 +1,60 @@
+# NexGen Facial Engine — Security Configuration
+# Production deployments MUST override key/secret values via environment variables.
+# Never commit real keys to version control.
+
+# AES-GCM settings
+aes_gcm:
+  nonce_bytes: 12           # 96-bit nonce (NIST recommended for AES-GCM)
+  key_bits: 256             # AES-256
+  key_env_var: NEXGEN_BIOMETRIC_KEY  # Must be set in production
+
+# Key rotation
+key_rotation_interval_days: 90
+
+# JWT / API token settings
+jwt:
+  algorithm: HS256
+  expiry_minutes: 15
+  secret_env_var: NEXGEN_JWT_SECRET  # Must be set in production
+  refresh_expiry_hours: 8
+
+# API rate limiting
+rate_limits:
+  default_per_minute: 60
+  enrollment_per_minute: 10
+  verification_per_minute: 120
+  gallery_search_per_minute: 30
+  audit_export_per_hour: 5
+
+# Audit logging
+audit_log:
+  path: audit_logs/audit.jsonl
+  secret_env_var: NEXGEN_AUDIT_SECRET  # Must be set in production
+  rotation_max_mb: 100
+
+# Biometric data retention
+biometric_retention_days: 365
+consent_required: true
+lawful_basis_required: true
+
+# Secure deletion
+secure_delete:
+  enabled: true
+  overwrite_passes: 3
+  verify_deletion: true
+
+# Password / credential hashing
+credential_hashing:
+  algorithm: argon2id
+  time_cost: 2
+  memory_cost_kb: 65536
+  parallelism: 2
+  hash_length: 32
+
+# CORS / API security headers
+security_headers:
+  content_security_policy: "default-src 'none'"
+  x_frame_options: DENY
+  x_content_type_options: nosniff
+  strict_transport_security: "max-age=31536000; includeSubDomains"
+  referrer_policy: "no-referrer"

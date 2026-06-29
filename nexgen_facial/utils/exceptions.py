@@ -1,0 +1,6 @@
+class NexGenError(Exception): """Base exception."""
+class ValidationError(NexGenError): """Input validation error."""
+class SecurityError(NexGenError): """Security control error."""
+class ModelError(NexGenError): """Model loading/inference error."""
+class DatabaseError(NexGenError): """Database error."""
+class ConsentError(NexGenError): """Consent error."""

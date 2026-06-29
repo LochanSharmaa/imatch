@@ -1,0 +1,30 @@
+benchmark:
+  name: nexgen_internal_authorized_benchmark
+  protocol_version: 1.0
+  mode: verification_and_enrolled_gallery_only
+  prohibit_public_surveillance: true
+
+verification:
+  pairs_manifest: manifests/test_pairs.csv
+  score_output: artifacts/reports/verification_scores.csv
+  report_output: artifacts/reports/verification_report.json
+  thresholds:
+    operating_far_targets: [0.001, 0.0001, 0.00001, 0.000001]
+    human_review_band_width: 0.03
+
+gallery:
+  probe_manifest: manifests/gallery_probe.csv
+  gallery_manifest: manifests/gallery_enrolled.csv
+  top_k: [1, 5, 10]
+  report_output: artifacts/reports/gallery_report.json
+
+fairness:
+  use_only_provided_consented_metadata: true
+  group_columns: [age_bucket, capture_device_type, lighting_bucket, quality_bucket]
+  min_group_samples: 1000
+  suppress_small_group_reports: true
+
+quality_buckets:
+  low: [0.0, 0.45]
+  medium: [0.45, 0.70]
+  high: [0.70, 1.0]

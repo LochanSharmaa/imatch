@@ -1,0 +1,5 @@
+url_env: DATABASE_URL
+pool_size: 10
+pool_timeout_seconds: 30
+ssl_mode: prefer
+migration_auto_run: true
